@@ -12,3 +12,9 @@
 SOURCE_FILES_UTILS_SETTING = files(
 	'sxmm_init_setting.c'
 )
+
+#####################################
+### Control Source Files Addition ###
+#####################################
+
+SOURCE_FILES_UTILS += SOURCE_FILES_UTILS_SETTING

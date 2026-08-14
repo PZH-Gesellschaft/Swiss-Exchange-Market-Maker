@@ -2,10 +2,13 @@
 # *** Ignore Folders ***
 # **********************
 
+lib/IBKR
+ibkr/
+include/IBKR
+
 build/
 build_*
 
-ibkr/
 sxmm-bin/
 
 subprojects/

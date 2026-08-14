@@ -6,87 +6,115 @@
 # *** Lizenz: AGPL-3-or-later ***
 # *******************************
 
+# *******************
+# *** Environment ***
+# *******************
+
+shopt -s extglob
+
+# *****************
+# *** Variables ***
+# *****************
+
+ARCH=""
+CROSS="false"
+BUILDDIR=""
+BUILDSYS=""
+BUILDTYPE=""
+OPERATION=""
+OPTIMIZATION=""
+
+EXTRA_FLAGS=""
+
 # ************************
 # *** Select Operation ***
 # ************************
 
-for VARS in $1; do
+while [[ $# -gt 0 ]]; do
+	case "$1" in
 
-	case $VARS in
+		--@(setup|compile|clean|package))
+			OPERATION="${1#--}"
+		;;
 
-		--setup)
-			OPERATION=setup
-			shift
-			;;
+		--arch=@(x86_64|aarch64))
+			ARCH="${1#--arch=}"
+		;;
 
-		--compile)
-			OPERATION=compile
-			shift
-			;;
+		--buildtype=@(debug|release))
+			BUILDTYPE="${1#--buildtype=}"
+		;;
 
-		--package)
-			OPERATION=package
-			shift
-			;;
-
-		*)
-			echo "Select Operation"
-			exit 0
-			;;
-	esac
-
-done
-
-# *******************
-# *** Select Arch ***
-# *******************
-
-for VARS in $1; do
-
-	case $VARS in
-
-		--x86_64)
-			ARCH=--x86_64
-			shift
-			;;
-
-		--aarch64)
-			ARCH=--aarch64
-			shift
-			;;
+		--cross=@(true|false))
+			CROSS="${1#--cross=}"
+		;;
 
 		*)
-			echo "Invalid architecture"
-			echo "Supported architectures"
-			echo "--x86_64"
-			echo "--arch64"
-			exit 0
-			;;
-	
+			EXTRA_FLAGS="$EXTRA_FLAGS $1"
+		;;
 	esac
-
+	shift
 done
+
+# ***************************
+# *** Select Optimization ***
+# ***************************
+
+case "$BUILDTYPE" in
+
+	debug)
+		OPTIMIZATION=g
+	;;
+
+	release)
+		OPTIMIZATION=3
+	;;
+
+esac
+
+# **************************
+# *** Select Native File ***
+# **************************
+
+case "$CROSS" in
+
+	true)
+		CROSS="--cross-file ./config/meson/$ARCH.meson"
+	;;
+
+	false)
+		CROSS="--native-file ./config/meson/$ARCH.meson"
+	;;
+
+
+esac
+
+# ***********************
+# *** Create Builddir ***
+# ***********************
+
+BUILDDIR="./build/$BUILDTYPE/$ARCH"
 
 # ************************
 # *** Execut Operation ***
 # ************************
 
-case $OPERATION in
+case "$OPERATION" in
 
 	setup)
-		./script/setup.sh $ARCH $@
-		;;
+		meson setup "$BUILDDIR" $EXTRA_FLAGS --buildtype "$BUILDTYPE" --optimization "$OPTIMIZATION" $CROSS
+	;;
 
 	compile)
-		./script/compile.sh $ARCH $@
-		;;
+		ninja -v -C "$BUILDDIR" $EXTRA_FLAGS
+	;;
 
-	package)
-		./script/package.sh $ARCH $@
-		;;
+	clean)
+		ninja -v -C "$BUILDDIR" -t clean $EXTRA_FLAGS
+	;;
 
 	*)
 		exit 0
-		;;
+	;;
 
 esac

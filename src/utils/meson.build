@@ -5,27 +5,25 @@
 # *** Lizenz: AGPL-3-or-later ***
 # *******************************
 
+# *****************
+# *** Variables ***
+# *****************
+
+SOURCE_FILES_UTILS = []
+
 # **********************
 # *** Subdirectories ***
 # **********************
 
 subdir('json')
 subdir('setting')
-
-# *************
-# *** Files ***
-# *************
-
-SOURCE_FILES_UTILS = [
-	SOURCE_FILES_UTILS_JSON,
-	SOURCE_FILES_UTILS_SETTING
-]
+subdir('watcher')
 
 # *****************
 # *** Libraries ***
 # *****************
 
-libsxmm_utils = static_library(
+libsxmm_utils_static = static_library(
 	'sxmm_utils',
 
 	SOURCE_FILES_UTILS,
@@ -34,11 +32,11 @@ libsxmm_utils = static_library(
 	include_directories: inc,
 
 	pic: true,
-	build_subdir: 'lib',
+	build_subdir: MESON_OUTPUT_LIBRARY,
 	build_by_default: true,
 
 	install: true,
-	install_dir: 'usr/lib'
+	install_dir: MESON_INSTALL_LIBDIR
 )
 
 libsxmm_utils_shared = shared_library(
@@ -49,11 +47,11 @@ libsxmm_utils_shared = shared_library(
 	dependencies: dependencies,
 	include_directories: inc,
 
-	version: '0.1.0',
-	soversion: '0.1',
-	build_subdir: 'lib',
-	build_by_default: true,
+	version:   PROJECT_SXMM_UTILS_VERSION,
+	soversion: PROJECT_SXMM_UTILS_SOVERSION,
+	
+	build_subdir: MESON_OUTPUT_LIBRARY,
 
 	install: true,
-	install_dir: 'usr/lib'
+	install_dir: MESON_INSTALL_LIBDIR
 )

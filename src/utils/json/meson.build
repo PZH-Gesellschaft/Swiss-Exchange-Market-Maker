@@ -1,14 +1,20 @@
-# *******************************
-# *** Autor: Reymon Dev       ***
-# *** Datum: 23. Juli. 2026   ***
-# *** Aktua: 23. Juli. 2026   ***
-# *** Lizenz: AGPL-3-or-later ***
-# *******************************
+###############################
+### Autor: Reymon Dev       ###
+### Datum: 23. Juli. 2026   ###
+### Aktua: 23. Juli. 2026   ###
+### Lizenz: AGPL-3-or-later ###
+###############################
 
-# ********************
-# *** Source Files ***
-# ********************
+####################
+### Source Files ###
+####################
 
 SOURCE_FILES_UTILS_JSON = files(
 	'sxmm_init_json.c'
 )
+
+#####################################
+### Control Source Files Addition ###
+#####################################
+
+SOURCE_FILES_UTILS += SOURCE_FILES_UTILS_JSON

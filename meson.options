@@ -1,0 +1,165 @@
+# *******************************
+# *** Autor: Reymon Dev       ***
+# *** Datum: 31. Juli. 2026   ***
+# *** Aktua: 31. Juli. 2026   ***
+# *** Lizenz: AGPL-3-or-later ***
+# *******************************
+
+# ***********************************
+# *** Project Options for Release ***
+# ***********************************
+
+option(
+	'PROJECT_INSTALL_RPATH_SXMM_CLI', # Create a permanent rpath for the executable (install moment)
+	type: 'string',
+	value: '$ORIGIN:$ORIGIN:lib:$ORIGIN:../lib:/usr/lib:/usr/local/lib'
+)
+
+option(
+	'PROJECT_INSTALL_RPATH_SXMM_GUI', # Create a permanent rpath for the executable (install moment)
+	type: 'string',
+	value: '$ORIGIN:$ORIGIN:lib:$ORIGIN:../lib:/usr/lib:/usr/local/lib'
+)
+
+# **************************************
+# *** Project Build by Default Files ***
+# **************************************
+
+option(
+	'PROJECT_BUILD_BY_DEFAULT_SXMM_GUI',
+	type: 'boolean',
+	value: false
+)
+
+# ***************************************
+# *** Project Options for Development ***
+# ***************************************
+
+option(
+	'PROJECT_BUILD_RPATH_SXMM_CLI', # Create a temporal rpath for the excutable (pre-install)
+	type: 'string',
+	value: 'lib/IBKR:lib/IBKR/tws'
+)
+
+option(
+	'PROJECT_BUILD_RPATH_SXMM_GUI', # Create a temporal rpath for the excutable (pre-install)
+	type: 'string',
+	value: 'lib/IBKR:lib/IBKR/tws'
+)
+
+# ********************
+# *** IBKR Options ***
+# ********************
+
+option(
+	'ibkr_dir_linkage_ibkr', # Standard search directory dependencies for all libraries of IBKR on linkage time
+	type: 'string',
+	value: 'lib/IBKR'
+)
+
+option(
+	'ibkr_dir_linkage_ibkr_tws', # Standard search directory dependencies for TwsSocketClient on linkage time
+	type: 'string',
+	value: 'lib/IBKR/tws'
+)
+
+option(
+	'ibkr_dir_include_protobuf', # Standard search directory protobuf headers for TwsSocketClient
+	type: 'string',
+	value: 'include/IBKR/TwsSocketClient/protobufUnix'
+)
+
+option(
+	'ibkr_dir_include_TwsScoketClient', # Standard search directory TwsSocketClient
+	type: 'string',
+	value: 'include'
+)
+
+# ********************************************
+# *** Meson Non Official Variables Options ***
+# ********************************************
+
+option(
+	'MESON_SEARCH_INCLUDE', # Global serach include directories for headers
+	type: 'array',
+	value: [
+		'include',
+		'include/TwsClient'
+	]
+)
+
+option(
+	'MESON_OUTPUT_LIBRARY', # Standar output directory for shared and static libraries
+	type: 'string',
+	value: 'lib'
+)
+
+option(
+	'MESON_OUTPUT_EXECUTABLE', # Standar output directort for executables
+	type: 'string',
+	value: 'bin'
+)
+
+option(
+	'MESON_INSTALL_BINDIR', # Standar install path for executables
+	type: 'string',
+	value: 'usr/bin'
+)
+
+option(
+	'MESON_INSTALL_LIBDIR', # Standar install path for libraries
+	type: 'string',
+	value: 'usr/lib'
+)
+
+option(
+	'MESON_INSTALL_INCLUDEDIR', # Standar install path for headers
+	type: 'string',
+	value: 'usr/include'
+)
+
+#######################################
+###### Project Optional Settings ######
+#######################################
+
+# **********************************
+# *** Search Include Directories ***
+# **********************************
+
+option(
+	'PROJECT_UNIQUE_DIR_INCLUDE', # Active search directories for targets. No desactivate global search
+	type: 'boolean',
+	value: false
+)
+
+option(
+	'PROJECT_DIR_INCLUDE_TWSCLIENT',
+	type: 'array',
+	value: [
+		'include'
+	]
+)
+
+option(
+	'PROJECT_DIR_INCLUDE_SXMM_MATH',
+	type: 'array',
+	value: [
+		'include'
+	]
+)
+
+option(
+	'PROJECT_DIR_INCLUDE_SXMM_UTILS',
+	type: 'array',
+	value: [
+		'include'
+	]
+)
+
+option(
+	'PROJECT_DIR_INCLUDE_SXMM_REPORT',
+	type: 'array',
+	value: [
+		'include'
+	]
+)

@@ -9,7 +9,7 @@
 // *** Libraries ***
 // *****************
 
-#include <sxmm.hpp>
+#include <TwsClient.hpp>
 
 // ********************
 // *** Constructors ***

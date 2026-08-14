@@ -15,7 +15,7 @@ This bot was developed to provide liquidity to the markets for its less liquid a
 This project assumes that the default path for `libTwsSocketClient.so` is `/usr/local/lib` or `/usr/lib`
 
 In the case of the headers, it is assumed that they are located in
-`/usr/local/include/IBKR/TwsSocketClient` and `/usr/local/include/IBKR/TwsSocketClient/protobufUnix`
+`./include/IBKR/TwsSocketClient`
 
 To change the header path, go to the `meson.build` and edit the paths.
 Just make sure you keep the `IBKR/TwsSocketClient` structure so you don’t have to change all the include statements in the source code.

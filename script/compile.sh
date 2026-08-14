@@ -1,7 +1,7 @@
 # *******************************
 # *** Autor: Reymon Dev       ***
 # *** Datum: 11. Juli. 2026   ***
-# *** Aktua: 11. Juli, 2026   ***
+# *** Aktua: 29. Juli, 2026   ***
 # *** Lizenz: AGPL-3-or-later ***
 # *******************************
 
@@ -9,21 +9,78 @@
 # *** Variables ***
 # *****************
 
-ARCH="$1"
+ARCH=""
+BUILDSYS=""
+BUILDDIR=""
+EXTRA_FLAGS=""
 
 # ******************
 # *** Set Config ***
 # ******************
 
-case $ARCH in
+while [[ $# -gt 0 ]]; do
 
-	--x86_64)
-		BUILDDIR="./build/meson/x86_64"
-		shift
+	case "$1" in
+
+		--meson|--cmake-make|--cmake-ninja)
+			BUILDSYS="$1"
+			;;
+
+		--x86_64|--aarch64)
+			ARCH="$1"
+			;;
+
+		*)
+			EXTRA_FLAGS="$EXTRA_FLAGS $1"
+			;;
+	esac
+	shift
+done
+
+# ***********************
+# *** Create Builddir ***
+# ***********************
+
+case "$BUILDSYS" in
+
+	--meson)
+		BUILDDIR="./build/meson"
+		;;
+
+	--cmake-make)
+		BUILDDIR="./build/cmake/make"
+		;;
+
+	--cmake-ninja)
+		BUILDDIR="./build/cmake/ninja"
 		;;
 
 	*)
-		echo "Select your native architrecture"
+		echo "Don't supported build system: $BUILDSYS"
+		echo "Supported build systems:"
+		echo "    --meson"
+		echo "    --cmake-make"
+		echo "    --cmake-ninja"
+		exit 0
+		;;
+
+esac
+
+case "$ARCH" in
+
+	--x86_64)
+		BUILDDIR="$BUILDDIR/x86_64"
+		;;
+
+	--aarch64)
+		BUILDDIR="$BUILDDIR/aarch64"
+		;;
+
+	*)
+		echo "Don't supported architecture: $ARCH"
+		echo "Supported architectures:"
+		echo "    --x86_64"
+		echo "    --aarch64"
 		exit 0
 		;;
 esac
@@ -32,4 +89,18 @@ esac
 # *** Logic ***
 # *************
 
-ninja -v -C "$BUILDDIR" $@
+case "$BUILDSYS" in
+
+	--meson)
+		ninja -v -C "$BUILDDIR" $EXTRA_FLAGS
+	;;
+
+	--cmake-make)
+		make -C "$BUILDDIR" $EXTRA_FLAGS
+	;;
+
+	--cmake-ninja)
+		ninja -v -C "$BUILDDIR" $EXTRA_FLAGS
+	;;
+
+esac

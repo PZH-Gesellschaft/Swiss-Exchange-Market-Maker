@@ -8,6 +8,10 @@ c     = arch + 'gcc'
 cpp   = arch + 'g++'
 strip = arch + 'strip'
 
+[properties]
+
+gdb = 'gdb'
+
 [cmake]
 
 CMAKE_C_COMPILER   = arch + 'gcc'
